@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+:root {
+  --grove-canvas: #F4F5F0;
+  --grove-surface: #ECEFE7;
+  --grove-card: #FAFBF8;
+  --grove-border: #D6DDD2;
+  --grove-border-strong: #BFC9B9;
+  --grove-ink: #1B2620;
+  --grove-muted: #55665C;
+  --grove-accent: #2E6B47;
+  --grove-accent-btn: #2B6543;
+  --grove-accent-hover: #235337;
+  --grove-accent-soft: #E1ECE4;
+  --grove-soil: #7C5D43;
+  --grove-harvest: #BF8134;
+  --grove-harvest-soft: #F3E8D8;
+  --grove-sky-top: #EEF2EA;
+  --grove-sky-bottom: #F6F7F2;
+  --grove-hill-back: #DDE4D8;
+  --grove-hill-mid: #CFD9C9;
+  --grove-hill-front: #C0CEBA;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --grove-canvas: #121916;
+  --grove-surface: #1A2420;
+  --grove-card: #16201C;
+  --grove-border: #2A3832;
+  --grove-border-strong: #394C44;
+  --grove-ink: #E6EEE9;
+  --grove-muted: #8DA195;
+  --grove-accent: #55AE77;
+  --grove-accent-btn: #2D6E49;
+  --grove-accent-hover: #357E55;
+  --grove-accent-soft: #1E3328;
+  --grove-soil: #9A7657;
+  --grove-harvest: #D4984C;
+  --grove-harvest-soft: #31271B;
+  --grove-sky-top: #15201B;
+  --grove-sky-bottom: #1A2621;
+  --grove-hill-back: #1E2C26;
+  --grove-hill-mid: #23332C;
+  --grove-hill-front: #293C34;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--grove-canvas);
+  color: var(--grove-ink);
+  font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-timer {
+  font-family: 'Cascadia Mono', 'JetBrains Mono', Consolas, ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Optical alignment for buttons, tabs, and pills */
+.grove-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, opacity 160ms ease-out;
+}
+
+.grove-control:focus-visible {
+  outline: 2px solid var(--grove-accent);
+  outline-offset: 2px;
+}
+
+/* Custom calm scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--grove-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--grove-muted);
+}
+
+/* Procedural tree ambient motion */
+@keyframes groveSwayActive {
+  0%, 100% {
+    transform: rotate(-1.35deg);
+  }
+  50% {
+    transform: rotate(1.45deg);
+  }
+}
+
+@keyframes groveSwayIdle {
+  0%, 100% {
+    transform: rotate(-0.65deg);
+  }
+  50% {
+    transform: rotate(0.7deg);
+  }
+}
+
+@keyframes groveSwayRest {
+  0%, 100% {
+    transform: rotate(-0.35deg);
+  }
+  50% {
+    transform: rotate(0.35deg);
+  }
+}
+
+@keyframes groveMoteFloat {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 8px);
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(14px, -28px);
+  }
+}
+
+.grove-sway-active {
+  animation: groveSwayActive 5.2s ease-in-out infinite;
+}
+
+.grove-sway-idle {
+  animation: groveSwayIdle 7.8s ease-in-out infinite;
+}
+
+.grove-sway-rest {
+  animation: groveSwayRest 10.5s ease-in-out infinite;
+}
+
+.grove-mote {
+  animation: groveMoteFloat 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grove-sway-active,
+  .grove-sway-idle,
+  .grove-sway-rest,
+  .grove-mote {
+    animation: none !important;
+  }
+}

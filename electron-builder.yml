@@ -1,0 +1,15 @@
+appId: com.grove.focustimer
+productName: Grove
+directories:
+  output: release
+files:
+  - out/**/*
+  - package.json
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+  icon: resources/icon.ico
+portable:
+  artifactName: Grove-${version}-portable.exe
